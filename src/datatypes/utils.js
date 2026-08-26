@@ -1,4 +1,5 @@
 const { getCount, sendCount, calcCount, PartialReadError } = require('../utils')
+const { decodeMinecraftString } = require('./cesu8')
 
 module.exports = {
   bool: [readBool, writeBool, 1, require('../../ProtoDef/schemas/utils.json').bool],
@@ -69,7 +70,7 @@ function readPString (buffer, offset, typeArgs, rootNode) {
   }
 
   return {
-    value: buffer.toString(typeArgs.encoding || 'utf8', cursor, strEnd),
+    value: decodeMinecraftString(buffer, cursor, strEnd, typeArgs.encoding || 'utf8'),
     size: strEnd - offset
   }
 }

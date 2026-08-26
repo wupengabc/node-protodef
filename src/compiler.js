@@ -259,6 +259,7 @@ class Compiler {
     // Local variable to provide some context to eval()
     const native = this.native // eslint-disable-line
     const { PartialReadError } = require('./utils') // eslint-disable-line
+    const { decodeMinecraftString } = require('./datatypes/cesu8') // eslint-disable-line
     return eval(code)() // eslint-disable-line
   }
 }

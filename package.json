@@ -1,6 +1,6 @@
 {
-  "name": "protodef",
-  "version": "1.19.0",
+  "name": "@wp2508/protodef",
+  "version": "1.19.1",
   "description": "A simple yet powerful way to define binary protocols",
   "main": "index.js",
   "types": "index.d.ts",
@@ -28,7 +28,7 @@
   "homepage": "https://github.com/ProtoDef-io/node-protodef",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ProtoDef-io/node-protodef.git"
+    "url": "https://github.com/wupengabc/node-protodef.git"
   },
   "devDependencies": {
     "benchmark": "^2.1.4",
