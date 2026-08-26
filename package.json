@@ -28,7 +28,7 @@
   "homepage": "https://github.com/ProtoDef-io/node-protodef",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wupengabc/node-protodef.git"
+    "url": "git+https://github.com/wupengabc/node-protodef.git"
   },
   "devDependencies": {
     "benchmark": "^2.1.4",
