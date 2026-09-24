@@ -1,6 +1,6 @@
 {
   "name": "@wp2508/protodef",
-  "version": "1.19.2",
+  "version": "1.19.3",
   "description": "A simple yet powerful way to define binary protocols",
   "main": "index.js",
   "types": "index.d.ts",
