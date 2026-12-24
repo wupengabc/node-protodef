@@ -114,6 +114,7 @@ function readBuffer (buffer, offset, typeArgs, rootNode) {
 
 function writeBuffer (value, buffer, offset, typeArgs, rootNode) {
   if (!(value instanceof Buffer)) value = Buffer.from(value)
+  if (typeof typeArgs.count === 'number' && value.length !== typeArgs.count) throw new RangeError(`Expected ${typeArgs.count} bytes, got ${value.length}`)
   offset = sendCount.call(this, value.length, buffer, offset, typeArgs, rootNode)
   value.copy(buffer, offset)
   return offset + value.length
@@ -121,6 +122,7 @@ function writeBuffer (value, buffer, offset, typeArgs, rootNode) {
 
 function sizeOfBuffer (value, typeArgs, rootNode) {
   if (!(value instanceof Buffer)) value = Buffer.from(value)
+  if (typeof typeArgs.count === 'number' && value.length !== typeArgs.count) throw new RangeError(`Expected ${typeArgs.count} bytes, got ${value.length}`)
   const size = calcCount.call(this, value.length, typeArgs, rootNode)
   return size + value.length
 }

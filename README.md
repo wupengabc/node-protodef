@@ -1,6 +1,6 @@
 # ProtoDef
 
-> **Fork (wupengabc):** adds **Minecraft 26.3 (protocol 777)** support. Published to npm as [`@wp2508/protodef`](https://www.npmjs.com/package/@wp2508/protodef) — install with `npm install @wp2508/protodef` and `require('@wp2508/protodef')`. Upstream: [ProtoDef-io/node-protodef](https://github.com/ProtoDef-io/node-protodef).
+> **Fork (wupengabc):** used by the Java 26.x protocol runtime. Fixed-size `buffer` fields enforce their byte count in both compiled and interpreted codecs, including the 32-byte 26.4/26.4.1 login signature. Published to npm as [`@wp2508/protodef`](https://www.npmjs.com/package/@wp2508/protodef) — install with `npm install @wp2508/protodef` and `require('@wp2508/protodef')`. Upstream: [ProtoDef-io/node-protodef](https://github.com/ProtoDef-io/node-protodef).
 
 [![NPM version](https://img.shields.io/npm/v/@wp2508/protodef.svg?color=success&label=npm%20package&logo=npm)](https://www.npmjs.com/package/@wp2508/protodef)
 [![Discord](https://img.shields.io/badge/chat-on%20discord-brightgreen.svg)](https://discord.gg/GsEFRM8)

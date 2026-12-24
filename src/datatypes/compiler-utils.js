@@ -21,7 +21,7 @@ module.exports = {
       let code = ''
       if (buffer.countType) {
         code += 'const { value: count, size: countSize } = ' + compiler.callType(buffer.countType) + '\n'
-      } else if (buffer.count) {
+      } else if (buffer.count != null) {
         code += 'const count = ' + buffer.count + '\n'
         code += 'const countSize = 0\n'
       } else {
@@ -102,6 +102,8 @@ return { value, size }
       let code = 'if (!(value instanceof Buffer)) value = Buffer.from(value)\n'
       if (buffer.countType) {
         code += 'offset = ' + compiler.callType('value.length', buffer.countType) + '\n'
+      } else if (typeof buffer.count === 'number') {
+        code += `if (value.length !== ${buffer.count}) throw new RangeError("Expected ${buffer.count} bytes, got " + value.length)\n`
       } else if (buffer.count === null) {
         throw new Error('buffer must contain either count or countType')
       }
@@ -181,6 +183,8 @@ return (ctx.${type})(val, buffer, offset)
       let code = 'let size = value instanceof Buffer ? value.length : Buffer.from(value).length\n'
       if (buffer.countType) {
         code += 'size += ' + compiler.callType('size', buffer.countType) + '\n'
+      } else if (typeof buffer.count === 'number') {
+        code += `if (size !== ${buffer.count}) throw new RangeError("Expected ${buffer.count} bytes, got " + size)\n`
       } else if (buffer.count === null) {
         throw new Error('buffer must contain either count or countType')
       }
